@@ -8,7 +8,7 @@
 ## 使用
 
 1. 在支持此类 JavaScript 覆写的客户端导入自己的机场订阅。
-2. 在脚本管理中添加对应 JS 文件的 GitHub Raw URL。
+2. 当前仓库为私有仓库：先登录 GitHub 下载对应 JS 文件，再从客户端本地导入。带鉴权 URL 的自动拉取尚未验证，不要直接填写无鉴权的 Raw URL。
 3. 为订阅启用该脚本，重新应用配置，并在规则模式下检查分流。
 
 这是覆写脚本，不是节点订阅，也不是通用手机 VPN 配置。不同客户端的 JavaScript API 不一定兼容。
@@ -20,3 +20,10 @@
 保留当前个人分流规则及原作者注释；未包含 Bettbox 配置、机场订阅 URL、节点密码或运行缓存。
 
 基于 AIsouler/MyClash 与 ValoHalo/ClashConfigProcesser 的脚本修改。原始作者和来源链接见各文件头部。原始作品的授权要求仍然适用。
+
+## 私有仓库与 Bettbox
+
+已核对 Bettbox 官方 main 分支源码：远程脚本下载支持从 URL user-info 构造 HTTP Basic Authorization；不能据此保证 GitHub 私有 Raw 文件接受该鉴权方式。当前未完成私有 URL 拉取兼容性实测。
+
+如需继续测试，应由用户在 GitHub 为此仓库单独建立 Contents 只读的 fine-grained token，设置有效期，不使用日常 GitHub CLI 登录凭据。凭据不要提交到仓库或粘贴到聊天。
+
