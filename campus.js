@@ -2300,6 +2300,10 @@ newConfig.rules = [
     'anthropic.com',
     'claudeusercontent.com',
     'claude.site',
+    'clau.de',
+    'claudemcpclient.com',
+    'claudemcpcontent.com',
+    'sentry.io',
   ];
   const claudeTarget = newConfig['proxy-groups'].some(group => group.name === 'AI')
     ? 'AI' : '默认代理';
