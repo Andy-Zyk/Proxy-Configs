@@ -40,3 +40,13 @@ Claude 和 Sentry 的域名规则优先匹配。没有 AI 组时，这些规则�
 
 如需继续测试，应由用户在 GitHub 为此仓库单独建立 Contents 只读的 fine-grained token，设置有效期，不使用日常 GitHub CLI 登录凭据。凭据不要提交到仓库或粘贴到聊天。
 
+
+## Android 手机版
+
+下载 [mobile.js](mobile.js)，在 Bettbox 的「配置 → 覆写脚本 → + → 通过文件导入」中保存为 Andy-Mobile。通过右上角设置将它指定给目标订阅，首页使用规则模式。取消指定可恢复此前未绑定脚本的状态。
+
+- 默认按校外网络处理。OpenAI、Claude、Sentry 走 AI 组。手机当前默认代理选新加坡，AI 选美国，Microsoft、OneDrive、学术和开发服务选直连。换设备时需重新选择出口。
+- 在脚本的「自定义」中手动开启校内模式后，OpenAI 改用直连和系统 DNS，AWS Academy、Vocareum、AWS 控制台与 amazonaws.com 也直连。离校或切换蜂窝网络时关闭。Claude 和 Sentry 保持 AI 出口。
+- 两种模式都精确直连 portal.akiracloud.net、panel.akiracloud.net 和 minecraft.moe。
+- 「更多 → 分应用代理」独立管理 Android VPN 白名单。仅选中的应用进入规则引擎。原机保留 75 项，包含 ChatGPT、Claude、Chrome、OneDrive 等。Google Play 服务和 Play 商店未纳入，FCM 策略不覆盖绕过 VPN 的连接。
+- 包名规则在常规分类后、最终地区兜底前匹配。ChatGPT 和 Claude 跟随对应服务，交管 12123、北京一卡通、CSDN 和力扣的未分类流量直连。依赖内核识别包名。脚本不恢复系统白名单、节点或策略组选择。
