@@ -23,10 +23,24 @@
 | Claude / Anthropic / Claude MCP | 走 AI 组，DNS 跟随出口 | 走 AI 组，DNS 跟随出口 |
 | Sentry（`sentry.io` 及其子域名） | 走 AI 组，DNS 跟随出口 | 走 AI 组，DNS 跟随出口 |
 | AWS Academy / Learner Lab / AWS 控制台 | 脚本优先直连 | 按常规规则匹配 |
+| `portal.akiracloud.net`、`panel.akiracloud.net`、`minecraft.moe` | 优先直连，仅匹配这三个完整域名 | 按常规规则匹配 |
 
 Claude 和 Sentry 的域名规则优先匹配。没有 AI 组时，这些规则和校外版的 OpenAI 规则都回退到默认代理。
 
 如需复现本机校内版设置，在 Bettbox 的脚本选项中关闭 `Meta`、`Line`、`Netflix`、`PikPak`、`EHentai`、`DLsite` 和 `DLsite固定出口`。校外版使用脚本默认选项。
+
+### Windows 校内版策略组选择（2026-12-21）
+
+本机使用规则模式，订阅的额外规则覆写已关闭。导入脚本后需在客户端单独选择出口，以下仅记录地区和策略，省略具体节点。
+
+| 策略组 | 本机选择 |
+| --- | --- |
+| 默认代理 | 自动选择 |
+| AI | 新加坡单节点 |
+| Google、漏网之鱼 | 新加坡地区组 |
+| Microsoft、开发服务 | 直连 |
+| Apple、Telegram、Steam、Twitter | 低倍率节点 |
+| 手动选择 | 香港单节点 |
 
 ## 内容与来源
 

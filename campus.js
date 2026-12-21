@@ -2317,6 +2317,12 @@ newConfig.rules = [
     newConfig.dns['nameserver-policy']['+.' + domain] = [...resolvers];
   }
 
+  newConfig.rules.unshift('DOMAIN,minecraft.moe,DIRECT');
+  newConfig.rules.unshift(
+    'DOMAIN,portal.akiracloud.net,DIRECT',
+    'DOMAIN,panel.akiracloud.net,DIRECT',
+  );
+
   validateProxyGraph(newConfig.proxies, newConfig['proxy-groups']);
   return newConfig;
 }
