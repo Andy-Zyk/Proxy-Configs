@@ -1361,21 +1361,26 @@ function buildFixedExit(svc, proxies) {
   const settings = personalConfig.fixedExits[svc.name];
   if (!settings || !ruleOptionsEnable[settings.option]) return null;
   const regions = Array.isArray(settings.region) ? settings.region : [settings.region];
+  const excludeRegions = settings.excludeRegions || [];
+  const includeAllExceptExcluded = excludeRegions.length > 0;
   const priority = settings.priority.map((name) => normalizeProxyName({ name }).name);
   const names = proxies
     .map((proxy) => {
       const matchedRegions = getMatchedRegions(proxy.name);
+      if (excludeRegions.some((name) => matchedRegions.some((region) => region.name === name))) return null;
       return {
         name: proxy.name,
         regionIndex: regions.findIndex((name) => matchedRegions.some((region) => region.name === name)),
       };
     })
-    .filter((proxy) => proxy.regionIndex >= 0)
+    .filter((proxy) => proxy && (includeAllExceptExcluded || proxy.regionIndex >= 0))
     .sort((a, b) => {
       const left = priority.indexOf(a.name);
       const right = priority.indexOf(b.name);
       const order = (left < 0 ? priority.length : left) - (right < 0 ? priority.length : right);
-      return order || a.regionIndex - b.regionIndex || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      const aIndex = a.regionIndex < 0 ? regions.length : a.regionIndex;
+      const bIndex = b.regionIndex < 0 ? regions.length : b.regionIndex;
+      return order || aIndex - bIndex || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
     })
     .map((proxy) => proxy.name);
   const fallback = ruleOptionsEnable.固定出口同区备用 && names.length > 0;
